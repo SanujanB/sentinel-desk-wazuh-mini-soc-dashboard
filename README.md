@@ -178,3 +178,7 @@ Alert records can contain usernames, machine names, internal paths, IP addresses
 ## Disclaimer
 
 This project is intended for educational purposes and controlled lab environments. It is a custom visualization tool, not a production SOC platform.
+
+## 🌐 Live Demo
+
+[View Sentinel Desk – Live Dashboard](https://sanujanb.github.io/sentinel-desk-wazuh-mini-soc-dashboard/)
