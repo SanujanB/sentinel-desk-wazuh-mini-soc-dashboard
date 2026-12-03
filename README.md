@@ -120,15 +120,19 @@ Review and sanitize the generated data before using it in a public repository. T
 
 ## Screenshots
 
-Save genuine screenshots from the running dashboard in `docs/screenshots/`:
+### 1. Dashboard Overview
+![Dashboard Overview](docs/screenshots/01-overview.png)
 
-- `01-overview.png` — summary cards, alert activity, and severity distribution
-- `02-alert-queue.png` — alert table
-- `03-alert-details.png` — individual alert inspection
-- `04-mitre-coverage.png` — MITRE ATT&CK technique coverage
+### 2. Alert Queue
+![Alert Queue](docs/screenshots/02-alert-queue.png)
 
-Do not fabricate screenshots or publish images containing passwords, personal usernames, private IP addresses, or other sensitive information.
+### 3. Alert Details
+![Alert Details](docs/screenshots/03-alert-details.png)
 
+### 4. MITRE ATT&CK Coverage
+![MITRE ATT&CK Coverage](docs/screenshots/04-mitre-coverage.png)
+
+All screenshots were captured from the running dashboard using the reviewed public dataset.
 ## Known Limitations
 
 - Read-only visualization of exported JSON alert data
