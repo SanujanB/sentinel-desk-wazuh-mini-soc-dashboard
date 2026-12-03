@@ -31,7 +31,7 @@
 
       <section class="stats-grid" aria-label="Alert summary">
         <article class="stat-card"><div class="stat-top"><span>Total alerts</span><span class="stat-icon">â–¤</span></div><strong id="total-alerts">0</strong><small>Records in current export</small></article>
-        <article class="stat-card"><div class="stat-top"><span>High severity</span><span class="stat-icon red">!</span></div><strong id="high-alerts">0</strong><small>Level 12â€“15</small></article>
+        <article class="stat-card"><div class="stat-top"><span>High severity</span><span class="stat-icon red">!</span></div><strong id="high-alerts">0</strong><small>Level 12-15</small></article>
         <article class="stat-card"><div class="stat-top"><span>Endpoints</span><span class="stat-icon blue">âŒ˜</span></div><strong id="endpoint-count">0</strong><small>Unique reporting agents</small></article>
         <article class="stat-card"><div class="stat-top"><span>MITRE techniques</span><span class="stat-icon purple">â—Ž</span></div><strong id="mitre-count">0</strong><small>Unique technique IDs</small></article>
       </section>
@@ -44,7 +44,7 @@
         <article class="panel severity-panel">
           <div class="panel-heading"><div><h2>Severity distribution</h2><p>Wazuh rule levels</p></div></div>
           <div id="severity-bars" class="severity-bars"></div>
-          <div class="severity-note"><span class="dot red"></span> High: 12â€“15 <span class="dot amber"></span> Medium: 7â€“11 <span class="dot green"></span> Low: 0â€“6</div>
+          <div class="severity-note"><span class="dot red"></span> High: 12-15 <span class="dot amber"></span> Medium: 7-11 <span class="dot green"></span> Low: 0-6</div>
         </article>
       </section>
 
@@ -52,7 +52,7 @@
         <div class="panel-heading alert-heading"><div><h2>Alert queue</h2><p>Search and filter the most recent exported events</p></div><span class="count-label" id="visible-count">0 alerts</span></div>
         <div class="filters">
           <label class="search-box"><span>âŒ•</span><input id="search-input" type="search" placeholder="Search rule, host, user, processâ€¦"></label>
-          <select id="severity-filter" aria-label="Filter severity"><option value="all">All severities</option><option value="high">High (12â€“15)</option><option value="medium">Medium (7â€“11)</option><option value="low">Low (0â€“6)</option></select>
+          <select id="severity-filter" aria-label="Filter severity"><option value="all">All severities</option><option value="high">High (12-15)</option><option value="medium">Medium (7-11)</option><option value="low">Low (0-6)</option></select>
           <select id="agent-filter" aria-label="Filter endpoint"><option value="all">All endpoints</option></select>
         </div>
         <div class="table-scroll">
@@ -76,4 +76,5 @@
   </dialog>
 </body>
 </html>
+
 
