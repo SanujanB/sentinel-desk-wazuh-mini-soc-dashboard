@@ -1,0 +1,29 @@
+﻿# Raw Wazuh alert data
+data.js
+data.js.backup
+data.sanitized.js
+alerts.json
+
+# Backups
+*.backup
+*.before-*.js
+*.before-*.html
+*.before-*.md
+
+# Logs and temporary files
+*.log
+*.log.gz
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

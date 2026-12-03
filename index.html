@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight local SOC dashboard for reviewing exported Wazuh alerts.">
+  <title>Sentinel Desk | Wazuh Mini SOC</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.public.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>Sentinel Desk</strong><small>MINI SOC CONSOLE</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview"><span>â–¦</span> Overview</a>
+      <a class="nav" href="#alerts"><span>â‰‹</span> Alert queue <b id="nav-alert-count">0</b></a>
+      <a class="nav" href="#mitre"><span>âŒ˜</span> MITRE ATT&CK</a>
+      <div class="sidebar-bottom">
+        <div class="sensor-card"><span class="pulse"></span><div><strong>Data source</strong><small>Wazuh JSON export</small></div></div>
+        <small class="muted">LOCAL PORTFOLIO DASHBOARD</small>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">SECURITY OPERATIONS / ENDPOINT MONITORING</div><h1>Security overview</h1><p class="subhead">Review endpoint activity, investigate alerts and document analyst decisions.</p></div>
+        <div class="top-actions"><span class="live-pill"><i></i> LOCAL VIEW</span><button class="btn ghost" id="refresh-btn">â†» Refresh data</button></div>
+      </header>
+
+      <section class="stats-grid" aria-label="Alert summary">
+        <article class="stat-card"><div class="stat-top"><span>Total alerts</span><span class="stat-icon">â–¤</span></div><strong id="total-alerts">0</strong><small>Records in current export</small></article>
+        <article class="stat-card"><div class="stat-top"><span>High severity</span><span class="stat-icon red">!</span></div><strong id="high-alerts">0</strong><small>Level 12â€“15</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Endpoints</span><span class="stat-icon blue">âŒ˜</span></div><strong id="endpoint-count">0</strong><small>Unique reporting agents</small></article>
+        <article class="stat-card"><div class="stat-top"><span>MITRE techniques</span><span class="stat-icon purple">â—Ž</span></div><strong id="mitre-count">0</strong><small>Unique technique IDs</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Alert activity</h2><p>Alerts grouped by date in the exported dataset</p></div><span class="panel-tag">TIMELINE</span></div>
+          <div class="chart-wrap"><canvas id="activity-chart" aria-label="Alert activity chart"></canvas><div id="chart-empty" class="empty-chart">No timestamped alerts to chart yet.</div></div>
+        </article>
+        <article class="panel severity-panel">
+          <div class="panel-heading"><div><h2>Severity distribution</h2><p>Wazuh rule levels</p></div></div>
+          <div id="severity-bars" class="severity-bars"></div>
+          <div class="severity-note"><span class="dot red"></span> High: 12â€“15 <span class="dot amber"></span> Medium: 7â€“11 <span class="dot green"></span> Low: 0â€“6</div>
+        </article>
+      </section>
+
+      <section class="panel alert-panel" id="alerts">
+        <div class="panel-heading alert-heading"><div><h2>Alert queue</h2><p>Search and filter the most recent exported events</p></div><span class="count-label" id="visible-count">0 alerts</span></div>
+        <div class="filters">
+          <label class="search-box"><span>âŒ•</span><input id="search-input" type="search" placeholder="Search rule, host, user, processâ€¦"></label>
+          <select id="severity-filter" aria-label="Filter severity"><option value="all">All severities</option><option value="high">High (12â€“15)</option><option value="medium">Medium (7â€“11)</option><option value="low">Low (0â€“6)</option></select>
+          <select id="agent-filter" aria-label="Filter endpoint"><option value="all">All endpoints</option></select>
+        </div>
+        <div class="table-scroll">
+          <table><thead><tr><th>TIME</th><th>RULE / DESCRIPTION</th><th>ENDPOINT</th><th>LEVEL</th><th>MITRE</th><th></th></tr></thead><tbody id="alerts-body"></tbody></table>
+          <div id="table-empty" class="empty-state">No alerts match these filters.</div>
+        </div>
+        <div class="table-footer"><span id="table-summary">Showing 0 alerts</span><span>Source: local <code>data.public.js</code></span></div>
+      </section>
+
+      <section class="panel mitre-panel" id="mitre">
+        <div class="panel-heading"><div><h2>MITRE ATT&CK coverage</h2><p>Technique IDs present in the Wazuh alert export</p></div><span class="panel-tag">MAPPING</span></div>
+        <div id="mitre-list" class="mitre-list"><div class="empty-state">No MITRE technique data found in this export.</div></div>
+      </section>
+      <footer>Sentinel Desk <span>â€¢</span> A local visualization of Wazuh alert exports â€” not the official Wazuh Dashboard.</footer>
+    </main>
+  </div>
+
+  <dialog id="detail-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">ALERT INVESTIGATION</span><h2 id="detail-title">Alert details</h2></div><button class="close-btn" id="close-dialog" aria-label="Close">Ã—</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
+
